@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CAT SKD Pro — Simulasi CPNS & Kedinasan (Kepmenpan-RB No. 321/2024)</title>
+  <title>CAT SKD Pro — Simulasi CPNS & Kedinasan</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,15 +42,21 @@
   <!-- TOP NAVBAR -->
   <header class="bg-slate-900 text-white shadow-md sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-lg tracking-tight shadow-inner">
+      <button
+        type="button"
+        onclick="handleBrandHome()"
+        aria-label="Kembali ke Beranda CAT SKD"
+        title="Kembali ke Beranda"
+        class="group flex items-center gap-3 text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 transition"
+      >
+        <div class="w-10 h-10 rounded-xl bg-blue-600 group-hover:bg-blue-500 flex items-center justify-center font-extrabold text-lg tracking-tight shadow-inner transition-colors">
           CAT
         </div>
         <div>
-          <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight">CAT SKD CPNS & Kedinasan</h1>
-          <p class="text-xs text-slate-300 hidden sm:block">Acuan Resmi Kepmenpan-RB No. 321 Tahun 2024 • Bank Soal Terkurasi</p>
+          <h1 class="font-bold text-base sm:text-lg leading-tight tracking-tight group-hover:text-blue-200 transition-colors">CAT SKD CPNS & Kedinasan</h1>
+          <p class="text-xs text-slate-300 hidden sm:block">Acuan Resmi KepmenPANRB Nomor 674 Tahun 2026 • Bank Soal Terkurasi</p>
         </div>
-      </div>
+      </button>
 
       <div class="flex items-center gap-2 sm:gap-3">
         <button onclick="openGuideModal()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-medium border border-slate-700 flex items-center gap-1.5 transition">
@@ -76,7 +82,7 @@
         <div class="relative z-10 max-w-3xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Kurikulum Resmi Kepmenpan-RB No. 321 Tahun 2024
+            Kurikulum Resmi KepmenPANRB Nomor 674 Tahun 2026
           </div>
           <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
             Simulasi CAT SKD Terpadu: TWK, TIU & TKP
@@ -120,7 +126,7 @@
               </div>
               <h4 class="text-lg font-bold text-slate-900">Simulasi CAT Lengkap</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Paket acak proporsional (30 TWK + 35 TIU + 45 TKP hingga 110 soal) dengan timer resmi dan evaluasi kelulusan Passing Grade.
+                Paket acak proporsional: maksimal 30 TWK, 35 TIU, dan 45 TKP. Jumlah soal mengikuti ketersediaan bank aktif, dengan timer dan evaluasi skor.
               </p>
               <div class="pt-2 border-t border-slate-100 text-xs text-slate-500 space-y-1">
                 <div class="flex justify-between"><span>Target Paket:</span><strong id="card-all-count" class="text-slate-800">Maks 110 Soal</strong></div>
@@ -180,7 +186,7 @@
               </div>
               <h4 class="text-lg font-bold text-slate-900">Tes Karakteristik Pribadi</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Studi kasus 6 aspek: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, & Antiradikalisme.
+                6 kompetensi resmi: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Adaptasi TIK, Profesionalisme, dan Anti Radikalisme.
               </p>
               <div class="pt-2 border-t border-slate-100 text-xs text-slate-500 space-y-1">
                 <div class="flex justify-between"><span>Bank Soal TKP:</span><strong id="card-tkp-count" class="text-slate-800">9 Soal</strong></div>
@@ -198,7 +204,7 @@
       <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
         <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-          Standar Kelulusan Ambang Batas (Passing Grade) Resmi Kepmenpan-RB No. 321 Tahun 2024
+          Standar Kelulusan Ambang Batas (Passing Grade) Resmi KepmenPANRB Nomor 674 Tahun 2026
         </h3>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -292,6 +298,8 @@
               <span id="q-topic-badge" class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-200 text-slate-700">
                 Pilar Negara
               </span>
+              <span id="q-difficulty-badge" class="hidden px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-100 text-indigo-800"></span>
+              <span id="q-hots-badge" class="hidden px-2.5 py-1 rounded-md text-xs font-bold bg-fuchsia-100 text-fuchsia-800">HOTS</span>
             </div>
             <span id="q-scoring-info" class="text-xs font-medium text-slate-500">
               Benar: +5 | Salah: 0
@@ -300,6 +308,7 @@
 
           <div class="p-6 space-y-5 flex-1">
             <div id="q-text" class="text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line font-medium"></div>
+            <div id="q-context-note" class="hidden rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-950 leading-relaxed" role="note"></div>
             <div id="q-visual" class="hidden"></div>
             <div id="q-options" class="space-y-3 pt-2"></div>
           </div>
@@ -417,7 +426,7 @@
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
         <div>
-          <h3 class="font-bold text-base sm:text-lg">Kisi-Kisi & Trik Cepat Kepmenpan-RB No. 321/2024</h3>
+          <h3 class="font-bold text-base sm:text-lg">Kisi-Kisi & Trik Cepat KepmenPANRB Nomor 674 Tahun 2026</h3>
           <p class="text-xs text-slate-300">Strategi Pengerjaan Cepat TWK, TIU, dan TKP</p>
         </div>
         <button onclick="closeGuideModal()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">
@@ -495,6 +504,12 @@
 
   <!-- Muat Bank Soal Tambahan dari File Eksternal (jika tersedia di repo) -->
   <script src="questions.js"></script>
+  <!-- Bank TWK terverifikasi Tahap 5.10; file berada satu folder dengan index.html -->
+  <script src="twk_bank_stage_5_10.js"></script>
+  <script src="tiu_ratio_stage_5_13.js"></script>
+  <script src="tiu_numerik_stage_5_14.js"></script>
+  <script src="tiu_verbal_figural_stage_5_15.js"></script>
+  <script src="tkp_stage_5_16.js"></script>
 
   <!-- ==================== JAVASCRIPT: ENGINE CAT SKD ==================== -->
   <script>
@@ -656,32 +671,33 @@
       {
         id: 'TIU-01',
         subtest: 'TIU',
-        topic: 'Verbal: Analogi',
-        text: 'HUMIDITAS : HIGROMETER = ... : ...',
+        topic: 'Verbal: Penalaran Induktif',
+        difficulty: 'Sedang',
+        isHOTS: false,
+        text: 'Selama tiga bulan, tiga kantor layanan mencatat pola yang sama: setelah petunjuk persyaratan dipasang dengan bahasa yang lebih sederhana, jumlah berkas yang dikembalikan karena tidak lengkap menurun. Simpulan yang paling tepat berdasarkan pengamatan tersebut adalah...',
         options: [
-          { key: 'A', text: 'Suhu : Barometer' },
-          { key: 'B', text: 'Tekanan Udara : Anemometer' },
-          { key: 'C', text: 'Gempa Bumi : Seismograf' },
-          { key: 'D', text: 'Kecepatan Angin : Termometer' },
-          { key: 'E', text: 'Arus Listrik : Voltmeter' }
+          { key: 'A', text: 'Petunjuk yang sederhana pasti menghilangkan seluruh kesalahan administrasi.' },
+          { key: 'B', text: 'Penyederhanaan petunjuk selalu menjadi satu-satunya penyebab penurunan berkas tidak lengkap.' },
+          { key: 'C', text: 'Pada kantor yang diamati, penyederhanaan petunjuk beriringan dengan penurunan berkas tidak lengkap, tetapi sebab-akibat belum dapat dipastikan.' },
+          { key: 'D', text: 'Semua kantor pemerintah akan mengalami penurunan yang sama tanpa mempertimbangkan kondisi layanan.' },
+          { key: 'E', text: 'Jumlah berkas tidak lengkap meningkat setelah petunjuk disederhanakan.' }
         ],
         correct: 'C',
-        explanation: 'Hubungan kata: [Besaran/Fenomena] diukur menggunakan [Alat Ukur]. Humiditas diukur dengan Higrometer, sebagaimana Gempa Bumi diukur dengan Seismograf.'
-      },
-      {
+        explanation: 'Penalaran induktif menyusun generalisasi dari sejumlah pengamatan. Data menunjukkan pola beriringan pada tiga kantor, tetapi belum membuktikan bahwa penyederhanaan petunjuk merupakan satu-satunya penyebab penurunan.'
+      },      {
         id: 'TIU-02',
         subtest: 'TIU',
         topic: 'Verbal: Silogisme',
-        text: 'Semua peserta seleksi yang lolos tahap SKD berhak mengikuti tahap SKB.\nSebagian peserta yang mengikuti tahap SKB tidak memiliki sertifikat pendidik.\nKesimpulan yang paling tepat adalah...',
+        text: 'Semua peserta yang lolos verifikasi administrasi diundang mengikuti wawancara kompetensi. Semua peserta yang diundang mengikuti wawancara kompetensi wajib hadir pada sesi wawancara. Sebagian pelamar lolos verifikasi administrasi. Kesimpulan yang pasti benar adalah...',
         options: [
-          { key: 'A', text: 'Semua peserta seleksi yang lolos tahap SKD tidak memiliki sertifikat pendidik.' },
-          { key: 'B', text: 'Sebagian peserta seleksi yang lolos tahap SKD tidak memiliki sertifikat pendidik.' },
-          { key: 'C', text: 'Semua peserta yang memiliki sertifikat pendidik pasti lolos tahap SKD.' },
-          { key: 'D', text: 'Sebagian peserta yang tidak lolos tahap SKD berhak mengikuti tahap SKB.' },
-          { key: 'E', text: 'Tidak ada peserta seleksi yang lolos tahap SKD yang memiliki sertifikat pendidik.' }
+          { key: 'A', text: 'Semua pelamar wajib hadir pada sesi wawancara.' },
+          { key: 'B', text: 'Sebagian pelamar wajib hadir pada sesi wawancara.' },
+          { key: 'C', text: 'Semua peserta wawancara pasti lolos verifikasi administrasi.' },
+          { key: 'D', text: 'Sebagian pelamar tidak diundang mengikuti wawancara.' },
+          { key: 'E', text: 'Tidak ada pelamar yang lolos verifikasi administrasi.' }
         ],
         correct: 'B',
-        explanation: 'Premis 1: Semua A adalah B. Premis 2: Sebagian B tidak C. Karena seluruh anggota A berada di dalam B, maka sebagian peserta yang lolos tahap SKD tidak memiliki sertifikat pendidik.'
+        explanation: 'Rantai deduksi: lolos verifikasi administrasi → diundang wawancara → wajib hadir. Karena sebagian pelamar lolos verifikasi administrasi, sebagian pelamar tersebut pasti wajib hadir pada sesi wawancara.'
       },
       {
         id: 'TIU-03',
@@ -809,56 +825,22 @@
       {
         id: 'TIU-10',
         subtest: 'TIU',
-        topic: 'Figural: Ketidaksamaan Gambar',
-        text: 'Perhatikan lima gambar (A, B, C, D, E) di bawah ini. Manakah gambar yang memiliki pola BERBEDA dari keempat gambar lainnya?',
-        visualHTML: `
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <svg viewBox="0 0 600 135" class="w-full max-w-2xl mx-auto">
-              <g transform="translate(10,10)">
-                <rect x="0" y="0" width="100" height="90" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-                <rect x="25" y="20" width="50" height="50" fill="none" stroke="#0f172a" stroke-width="3"/>
-                <circle cx="50" cy="45" r="5" fill="#2563eb"/>
-                <text x="50" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">(A)</text>
-              </g>
-              <g transform="translate(130,10)">
-                <rect x="0" y="0" width="100" height="90" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-                <polygon points="50,18 22,70 78,70" fill="none" stroke="#0f172a" stroke-width="3"/>
-                <circle cx="50" cy="52" r="5" fill="#2563eb"/>
-                <text x="50" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">(B)</text>
-              </g>
-              <g transform="translate(250,10)">
-                <rect x="0" y="0" width="100" height="90" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-                <polygon points="50,16 78,36 67,70 33,70 22,36" fill="none" stroke="#0f172a" stroke-width="3"/>
-                <circle cx="42" cy="48" r="5" fill="#2563eb"/>
-                <circle cx="58" cy="48" r="5" fill="#2563eb"/>
-                <text x="50" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">(C)</text>
-              </g>
-              <g transform="translate(370,10)">
-                <rect x="0" y="0" width="100" height="90" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-                <polygon points="50,16 78,45 50,74 22,45" fill="none" stroke="#0f172a" stroke-width="3"/>
-                <circle cx="50" cy="45" r="5" fill="#2563eb"/>
-                <text x="50" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">(D)</text>
-              </g>
-              <g transform="translate(490,10)">
-                <rect x="0" y="0" width="100" height="90" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-                <polygon points="50,16 76,31 76,61 50,76 24,61 24,31" fill="none" stroke="#0f172a" stroke-width="3"/>
-                <circle cx="50" cy="46" r="5" fill="#2563eb"/>
-                <text x="50" y="112" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">(E)</text>
-              </g>
-            </svg>
-          </div>
-        `,
+        topic: 'Figural: Penalaran Matriks',
+        difficulty: 'Sedang',
+        isHOTS: false,
+        text: 'Perhatikan matriks 3 × 3 berikut. Setiap baris memuat tiga bentuk dalam urutan yang bergeser secara siklik. Bentuk yang tepat untuk mengisi kotak kosong adalah...',
+        visualHTML: `<div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2"><p class="text-xs font-bold text-slate-600">MATRIKS 3 × 3</p><svg viewBox="0 0 360 280" role="img" aria-label="Matriks bentuk dan pola isi" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg"><g transform="translate(15,10)"><rect x="0" y="0" width="96" height="76" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="1.7"/><circle cx="48" cy="38" r="24" fill="none" stroke="#0f172a" stroke-width="2.5"/></g><g transform="translate(127,10)"><rect x="0" y="0" width="96" height="76" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="1.7"/><circle cx="48" cy="38" r="24" fill="#0f172a" stroke="#0f172a" stroke-width="2.5"/></g><g transform="translate(239,10)"><rect x="0" y="0" width="96" height="76" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="1.7"/><circle cx="48" cy="38" r="24" fill="none" stroke="#0f172a" stroke-width="2.5"/><circle cx="48" cy="38" r="5" fill="#2563eb"/></g><g transform="translate(15,98)"><rect x="0" y="0" width="96" height="76" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="1.7"/><rect x="24" y="14" width="48" height="48" fill="none" stroke="#0f172a" stroke-width="2.5"/></g><g transform="translate(127,98)"><rect x="0" y="0" width="96" height="76" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="1.7"/><rect x="24" y="14" width="48" height="48" fill="#0f172a" stroke="#0f172a" stroke-width="2.5"/></g><g transform="translate(239,98)"><rect x="0" y="0" width="96" height="76" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="1.7"/><rect x="24" y="14" width="48" height="48" fill="none" stroke="#0f172a" stroke-width="2.5"/><circle cx="48" cy="38" r="5" fill="#2563eb"/></g><g transform="translate(15,186)"><rect x="0" y="0" width="96" height="76" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="1.7"/><polygon points="48,12 75,62 21,62" fill="none" stroke="#0f172a" stroke-width="2.5"/></g><g transform="translate(127,186)"><rect x="0" y="0" width="96" height="76" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="1.7"/><polygon points="48,12 75,62 21,62" fill="#0f172a" stroke="#0f172a" stroke-width="2.5"/></g><g transform="translate(239,186)"><rect x="0" y="0" width="96" height="76" rx="7" fill="#fff" stroke="#94a3b8" stroke-width="1.7"/><text x="48" y="49" text-anchor="middle" font-size="32" fill="#64748b">?</text></g></svg><p class="text-xs font-bold text-slate-600">PILIHAN JAWABAN</p><svg viewBox="0 0 610 126" role="img" aria-label="Pilihan jawaban matriks" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg"><g transform="translate(5,8)"><rect x="0" y="0" width="96" height="88" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><polygon points="48,12 75,62 21,62" fill="none" stroke="#0f172a" stroke-width="2.5"/><text x="48" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">A</text></g><g transform="translate(125,8)"><rect x="0" y="0" width="96" height="88" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><polygon points="48,12 75,62 21,62" fill="#0f172a" stroke="#0f172a" stroke-width="2.5"/><text x="48" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">B</text></g><g transform="translate(245,8)"><rect x="0" y="0" width="96" height="88" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><polygon points="48,12 75,62 21,62" fill="none" stroke="#0f172a" stroke-width="2.5"/><circle cx="48" cy="38" r="5" fill="#2563eb"/><text x="48" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">C</text></g><g transform="translate(365,8)"><rect x="0" y="0" width="96" height="88" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><circle cx="48" cy="38" r="24" fill="none" stroke="#0f172a" stroke-width="2.5"/><circle cx="48" cy="38" r="5" fill="#2563eb"/><text x="48" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">D</text></g><g transform="translate(485,8)"><rect x="0" y="0" width="96" height="88" rx="9" fill="#fff" stroke="#cbd5e1" stroke-width="2"/><rect x="24" y="14" width="48" height="48" fill="none" stroke="#0f172a" stroke-width="2.5"/><circle cx="48" cy="38" r="5" fill="#2563eb"/><text x="48" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">E</text></g></svg></div>`,
+        visualDescription: 'Matriks 3x3: setiap baris mempertahankan jenis bentuk (lingkaran, persegi, segitiga). Setiap kolom menunjukkan kondisi isi: garis luar, terisi penuh, lalu bentuk dengan satu titik biru di tengah. Sel kosong berada pada baris segitiga dan kolom titik tengah.',
         options: [
-          { key: 'A', text: 'Gambar (A)' },
-          { key: 'B', text: 'Gambar (B)' },
-          { key: 'C', text: 'Gambar (C)' },
-          { key: 'D', text: 'Gambar (D)' },
-          { key: 'E', text: 'Gambar (E)' }
+          { key: 'A', text: 'Lingkaran.' },
+          { key: 'B', text: 'Persegi.' },
+          { key: 'C', text: 'Segitiga.' },
+          { key: 'D', text: 'Belah ketupat.' },
+          { key: 'E', text: 'Segi lima.' }
         ],
-        correct: 'C',
-        explanation: 'Gambar (A), (B), (D), dan (E) memiliki tepat 1 titik biru di dalam bangun datar, sedangkan (C) memiliki 2 titik biru.'
-      },
-      {
+        correct: 'B',
+        explanation: 'Baris pertama: lingkaran–persegi–segitiga. Baris kedua: persegi–segitiga–lingkaran. Baris ketiga: segitiga–lingkaran–persegi. Dengan pola pergeseran siklik, kotak kosong adalah persegi.'
+      },      {
         id: 'TIU-11',
         subtest: 'TIU',
         topic: 'Figural: Serial Gambar',
@@ -902,6 +884,7 @@
             </svg>
           </div>
         `,
+        visualDescription: 'Seri empat lingkaran dengan satu jarum. Arah jarum berubah searah jarum jam sebesar 45 derajat pada setiap langkah: atas, kanan-atas, kanan, lalu posisi berikutnya.',
         options: [
           { key: 'A', text: 'Jarum menunjuk lurus ke bawah (arah jam 6 / 180°)' },
           { key: 'B', text: 'Jarum menunjuk ke kiri bawah (arah jam 7.30 / 225°)' },
@@ -959,7 +942,7 @@
       {
         id: 'TKP-04',
         subtest: 'TKP',
-        topic: 'Teknologi Informasi & Komunikasi (TIK)',
+        topic: 'Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi',
         text: 'Kantor Anda baru saja meluncurkan aplikasi persuratan elektronik (e-Office) untuk menggantikan disposisi kertas manual. Beberapa rekan kerja senior tampak kesulitan mengoperasikannya dan memilih tetap menggunakan cara manual. Sikap Anda adalah...',
         options: [
           { key: 'A', text: 'Fokus menggunakan aplikasi e-Office untuk pekerjaan sendiri karena sosialisasi merupakan tugas tim IT', score: 3 },
@@ -987,16 +970,16 @@
       {
         id: 'TKP-06',
         subtest: 'TKP',
-        topic: 'Antiradikalisme',
-        text: 'Di grup percakapan alumni sekolah yang Anda ikuti, seseorang membagikan tautan artikel yang berisi ajakan menolak sistem pemerintahan sah dan mendiskreditkan kelompok agama tertentu. Beberapa anggota grup mulai terprovokasi. Sebagai seorang ASN, tindakan yang paling tepat Anda lakukan adalah...',
+        topic: 'Anti Radikalisme',
+        text: 'Di grup percakapan alumni sekolah yang Anda ikuti, seseorang membagikan pesan yang mengajak anggota mengintimidasi dan memaksa kelompok lain menghentikan kegiatan keyakinannya. Beberapa anggota mulai mendukung ajakan tersebut. Sebagai seorang ASN, tindakan yang paling tepat Anda lakukan adalah...',
         options: [
           { key: 'A', text: 'Langsung keluar dari grup tersebut tanpa berkomentar apa pun agar tidak terlibat masalah', score: 3 },
-          { key: 'B', text: 'Mengingatkan anggota grup secara santun dan objektif untuk tidak menyebarkan paham intoleran/anti-Pancasila, meluruskan informasi dengan fakta, serta melaporkan akun penyebar ujaran kebencian jika berlanjut', score: 5 },
+          { key: 'B', text: 'Mengingatkan anggota grup secara santun bahwa pemaksaan dan intimidasi tidak dapat dibenarkan, menolak ajakan kekerasan, serta melaporkan ancaman yang kredibel melalui kanal resmi', score: 5 },
           { key: 'C', text: 'Mendiamkan saja unggahan tersebut karena setiap orang memiliki kebebasan berpendapat di media sosial', score: 1 },
           { key: 'D', text: 'Menyerang balik pengirim tautan dengan kata-kata kasar agar ia jera', score: 2 },
           { key: 'E', text: 'Menghubungi admin grup secara pribadi agar menghapus pesan tersebut dan memperingatkan pengirimnya', score: 4 }
         ],
-        explanation: 'Poin 5 (B): Aktif menangkal paham intoleran/anti-Pancasila secara edukatif, objektif, dan sesuai koridor hukum.'
+        explanation: 'Poin 5 (B): Menolak kekerasan dan pemaksaan kehendak secara tegas, proporsional, dan melalui mekanisme pelaporan yang tepat.'
       },
       {
         id: 'TKP-07',
@@ -1015,7 +998,7 @@
       {
         id: 'TKP-08',
         subtest: 'TKP',
-        topic: 'Profesionalisme & Integritas',
+        topic: 'Profesionalisme',
         text: 'Saat memeriksa draf laporan pertanggungjawaban kegiatan yang disusun oleh tim Anda, Anda menemukan adanya selisih pencatatan kuitansi konsumsi yang nilainya tidak terlalu besar, namun tidak sesuai dengan pengeluaran riil. Tenggat pengumpulan laporan tinggal 1 jam lagi. Sikap Anda adalah...',
         options: [
           { key: 'A', text: 'Tetap mengumpulkan laporan tersebut agar tidak terlambat karena selisih nilainya sangat kecil', score: 1 },
@@ -1029,24 +1012,146 @@
       {
         id: 'TKP-09',
         subtest: 'TKP',
-        topic: 'Antiradikalisme & Sosial Budaya',
-        text: 'Di lingkungan tempat tinggal Anda, terdapat warga baru yang jarang bersosialisasi dan sering mengadakan pertemuan tertutup pada malam hari hingga menimbulkan kecurigaan di kalangan warga sekitar bahwa kelompok tersebut menyebarkan paham radikal. Sebagai warga sekaligus ASN, langkah bijak yang Anda ambil adalah...',
+        topic: 'Sosial Budaya',
+        text: 'Di lingkungan tempat tinggal Anda, sekelompok warga baru mengadakan kegiatan budaya dan keagamaan yang belum dikenal sebagian warga. Muncul pesan berantai yang menuduh mereka memiliki tujuan buruk tanpa bukti yang jelas. Sebagai ASN sekaligus warga, sikap Anda adalah...',
         options: [
-          { key: 'A', text: 'Mengajak warga sekitar menggerebek rumah tersebut pada malam hari untuk membuktikan kecurigaan', score: 1 },
-          { key: 'B', text: 'Menyebarkan informasi kecurigaan tersebut di grup warga agar semua orang berhati-hati', score: 2 },
-          { key: 'C', text: 'Berkoordinasi dengan Ketua RT/RW dan tokoh masyarakat untuk melakukan silaturahmi pendataan warga baru secara persuasif sekaligus melaporkan situasi secara berjenjang kepada Babinsa/Bhabinkamtibmas', score: 5 },
-          { key: 'D', text: 'Tidak ikut campur urusan tetangga karena hal tersebut merupakan ranah pribadi masing-masing warga', score: 3 },
-          { key: 'E', text: 'Mendatangi rumah warga baru tersebut sendirian dan menanyakan langsung tujuan pertemuan mereka', score: 4 }
+          { key: 'A', text: 'Meneruskan pesan tersebut agar warga lain ikut waspada sebelum ada kejadian.', score: 1 },
+          { key: 'B', text: 'Menghindari kelompok warga baru tersebut agar tidak terlibat persoalan.', score: 2 },
+          { key: 'C', text: 'Memeriksa informasi melalui sumber yang dapat dipercaya, tidak menyebarkan tuduhan, dan mendorong komunikasi yang saling menghormati melalui pengurus lingkungan.', score: 5 },
+          { key: 'D', text: 'Membiarkan pesan beredar karena setiap warga berhak menyampaikan pendapat.', score: 3 },
+          { key: 'E', text: 'Menghubungi pengirim pesan secara pribadi untuk menanyakan sumber informasi dan meminta klarifikasi.', score: 4 }
         ],
-        explanation: 'Poin 5 (C): Mengutamakan deteksi dini persuasif bersama perangkat lingkungan serta koordinasi dengan aparat berwenang.'
-      }
+        explanation: 'Poin 5 (C): Menghindari prasangka berbasis identitas, memverifikasi informasi, dan membangun hubungan sosial yang harmonis. Perbedaan budaya atau keyakinan bukan bukti perilaku menyimpang.'
+      },
     ];
 
-    // Gabungkan CORE_QUESTIONS dengan window.EXTRA_QUESTIONS dari questions.js
+    // Escape teks bank soal saat ditampilkan sebagai HTML.
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[char]));
+    }
+
+    // Adaptasi skema JSONL Tahap 5.10 ke format internal CAT yang sudah digunakan.
+    const PUBLISHED_TWK_5_10 = (
+      Array.isArray(window.TWK_STAGE_5_10_QUESTIONS)
+        ? window.TWK_STAGE_5_10_QUESTIONS.map(q => ({
+            id: q.id,
+            subtest: q.subtest,
+            topic: q.topic || 'Belum diklasifikasikan',
+            text: q.text,
+            options: q.options,
+            correct: q.correct,
+            explanation: q.explanation,
+            historicalContextRequired: !!q.historicalContextRequired,
+            displayContextNote: q.displayContextNote || '',
+            sourceMeta: q.sourceMeta || null,
+            answerKeyStatus: q.answerKeyStatus || ''
+          }))
+        : []
+    );
+
+    const PUBLISHED_TIU_RATIO_5_13 = (
+      Array.isArray(window.TIU_RATIO_STAGE_5_13_QUESTIONS)
+        ? window.TIU_RATIO_STAGE_5_13_QUESTIONS.map(q => ({
+            id: q.id,
+            subtest: q.subtest,
+            topic: q.topic,
+            text: q.text,
+            options: q.options,
+            correct: q.correct,
+            explanation: q.explanation,
+            difficulty: q.difficulty || '',
+            isHOTS: !!q.isHOTS
+          }))
+        : []
+    );
+
+    const PUBLISHED_TIU_5_14 = (
+      Array.isArray(window.TIU_STAGE_5_14_QUESTIONS)
+        ? window.TIU_STAGE_5_14_QUESTIONS.map(q => ({
+            id: q.id,
+            subtest: q.subtest,
+            topic: q.topic,
+            text: q.text,
+            options: q.options,
+            correct: q.correct,
+            explanation: q.explanation,
+            difficulty: q.difficulty || '',
+            isHOTS: !!q.isHOTS
+          }))
+        : []
+    );
+
+    const PUBLISHED_TIU_5_15 = (
+      Array.isArray(window.TIU_STAGE_5_15_QUESTIONS)
+        ? window.TIU_STAGE_5_15_QUESTIONS.map(q => ({
+            id: q.id,
+            subtest: q.subtest,
+            topic: q.topic,
+            text: q.text,
+            options: q.options,
+            correct: q.correct,
+            explanation: q.explanation,
+            visualHTML: q.visualHTML || '',
+            visualDescription: q.visualDescription || '',
+            difficulty: q.difficulty || '',
+            isHOTS: !!q.isHOTS
+          }))
+        : []
+    );
+
+    const PUBLISHED_TKP_5_16 = (
+      Array.isArray(window.TKP_STAGE_5_16_QUESTIONS)
+        ? window.TKP_STAGE_5_16_QUESTIONS.map(q => ({
+            id: q.id,
+            subtest: q.subtest,
+            topic: q.topic,
+            text: q.text,
+            options: q.options,
+            explanation: q.explanation,
+            difficulty: q.difficulty || '',
+            isHOTS: !!q.isHOTS
+          }))
+        : []
+    );
+
+    // Bank inti + bank tambahan lama + TWK terverifikasi + TIU Tahap 5.13–5.15 + TKP Tahap 5.16.
     const ALL_QUESTIONS = [
       ...CORE_QUESTIONS,
-      ...(Array.isArray(window.EXTRA_QUESTIONS) ? window.EXTRA_QUESTIONS : [])
+      ...(Array.isArray(window.EXTRA_QUESTIONS) ? window.EXTRA_QUESTIONS : []),
+      ...PUBLISHED_TWK_5_10,
+      ...PUBLISHED_TIU_RATIO_5_13,
+      ...PUBLISHED_TIU_5_14,
+      ...PUBLISHED_TIU_5_15,
+      ...PUBLISHED_TKP_5_16
     ];
+
+    // Lengkapi alasan skor untuk sembilan butir TKP inti yang berasal dari bank lama.
+    // Butir baru Tahap 5.16 memiliki alasan skor kontekstual pada setiap opsi.
+    const tkpDimensionLabels = {
+      'Pelayanan Publik': 'pelayanan yang adil, responsif, dan berorientasi pada kebutuhan masyarakat',
+      'Jejaring Kerja': 'kolaborasi, komunikasi, dan pembagian tanggung jawab yang jelas',
+      'Sosial Budaya': 'penghormatan terhadap keberagaman dan hubungan sosial yang harmonis',
+      'Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi': 'pemanfaatan teknologi secara bijak, aman, dan etis',
+      'Profesionalisme': 'akuntabilitas, integritas, kompetensi, dan komitmen kerja',
+      'Anti Radikalisme': 'penolakan terhadap kekerasan dan pemaksaan kehendak serta penghormatan terhadap perbedaan'
+    };
+    const tkpScoreDescriptors = {
+      1: 'Paling tidak tepat karena berisiko mengabaikan prinsip utama atau menimbulkan dampak buruk.',
+      2: 'Kurang tepat karena penanganannya terbatas dan belum cukup mempertimbangkan dampak.',
+      3: 'Memberi respons dasar, tetapi belum cukup proaktif atau belum menuntaskan persoalan.',
+      4: 'Sudah mengarah pada tindakan yang baik, tetapi belum selengkap atau seefektif pilihan dengan skor tertinggi.',
+      5: 'Paling kuat menunjukkan tindakan aktif, proporsional, dan selaras dengan kompetensi yang diuji.'
+    };
+    ALL_QUESTIONS.filter(q => q.subtest === 'TKP').forEach(q => {
+      q.options.forEach(opt => {
+        if (!opt.rationale) {
+          const dimension = tkpDimensionLabels[q.topic] || 'kompetensi karakteristik pribadi';
+          opt.rationale = `${tkpScoreDescriptors[opt.score] || 'Nilai diberikan berdasarkan kualitas respons.'} Penilaian mempertimbangkan ${dimension}.`;
+        }
+      });
+    });
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -1055,6 +1160,30 @@
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    // Distribusi latihan internal untuk paket 35 TIU:
+    // 10 verbal, 15 numerik, 10 figural. Kepmen 674/2026 menetapkan kompetensi,
+    // bukan kuota per subkategori; distribusi ini hanya untuk pemerataan latihan.
+    function selectBalancedTiuQuestions(pool, limit = 35) {
+      const shuffled = {
+        verbal: shuffleArray(pool.filter(q => (q.topic || '').startsWith('Verbal:'))),
+        numeric: shuffleArray(pool.filter(q => (q.topic || '').startsWith('Numerik:'))),
+        figural: shuffleArray(pool.filter(q => (q.topic || '').startsWith('Figural:')))
+      };
+      if (limit !== 35) return shuffleArray(pool).slice(0, limit);
+
+      const selected = [
+        ...shuffled.verbal.slice(0, 10),
+        ...shuffled.numeric.slice(0, 15),
+        ...shuffled.figural.slice(0, 10)
+      ];
+      if (selected.length < limit) {
+        const used = new Set(selected.map(q => q.id));
+        const remaining = shuffleArray(pool.filter(q => !used.has(q.id)));
+        selected.push(...remaining.slice(0, limit - selected.length));
+      }
+      return shuffleArray(selected).slice(0, limit);
     }
 
     function updateLobbyCounts() {
@@ -1105,9 +1234,15 @@
       examState.participantName = nameInput || 'Peserta CASN 2026';
       examState.mode = mode;
 
+      const available = ALL_QUESTIONS.filter(q => mode === 'ALL' || q.subtest === mode);
+      if (!available.length) {
+        alert(`Bank soal ${mode === 'ALL' ? 'SKD' : mode} belum tersedia.`);
+        return;
+      }
+
       if (mode === 'ALL') {
         const twkPool = shuffleArray(ALL_QUESTIONS.filter(q => q.subtest === 'TWK')).slice(0, 30);
-        const tiuPool = shuffleArray(ALL_QUESTIONS.filter(q => q.subtest === 'TIU')).slice(0, 35);
+        const tiuPool = selectBalancedTiuQuestions(ALL_QUESTIONS.filter(q => q.subtest === 'TIU'), 35);
         const tkpPool = shuffleArray(ALL_QUESTIONS.filter(q => q.subtest === 'TKP')).slice(0, 45);
         examState.questions = [...twkPool, ...tiuPool, ...tkpPool];
 
@@ -1117,12 +1252,14 @@
           TIU: Math.round(tiuPool.length * 5 * (80 / 175)),
           TKP: Math.round(tkpPool.length * 5 * (166 / 225))
         };
-        examState.totalDuration = Math.round(examState.questions.length * 54.5);
+        examState.totalDuration = Math.round(examState.questions.length * (6000 / 110));
       } else {
         const subPool = shuffleArray(ALL_QUESTIONS.filter(q => q.subtest === mode));
         const sizeVal = document.getElementById('drill-size-select').value;
         const limit = sizeVal === 'ALL_SUB' ? subPool.length : Math.min(parseInt(sizeVal, 10), subPool.length);
-        examState.questions = subPool.slice(0, limit);
+        examState.questions = (mode === 'TIU' && limit === 35)
+          ? selectBalancedTiuQuestions(subPool, 35)
+          : subPool.slice(0, limit);
 
         const ratio = mode === 'TWK' ? (65 / 150) : mode === 'TIU' ? (80 / 175) : (166 / 225);
         examState.pgTargets[mode] = Math.round(examState.questions.length * 5 * ratio);
@@ -1193,10 +1330,23 @@
       else if (q.subtest === 'TIU') badgeEl.className += 'bg-emerald-100 text-emerald-800';
       else badgeEl.className += 'bg-amber-100 text-amber-800';
 
-      document.getElementById('q-topic-badge').textContent = q.topic;
+      document.getElementById('q-topic-badge').textContent = q.topic || 'Belum diklasifikasikan';
+      const difficultyBadge = document.getElementById('q-difficulty-badge');
+      difficultyBadge.textContent = q.difficulty || '';
+      difficultyBadge.classList.toggle('hidden', !q.difficulty);
+      const hotsBadge = document.getElementById('q-hots-badge');
+      hotsBadge.classList.toggle('hidden', !q.isHOTS);
       document.getElementById('q-scoring-info').textContent =
-        q.subtest === 'TKP' ? 'Skala Poin: 1 s.d. 5' : 'Benar: +5 | Salah: 0';
+        q.subtest === 'TKP' ? 'Skala Poin: 1–5 | Kosong: 0' : 'Benar: +5 | Salah: 0';
       document.getElementById('q-text').textContent = q.text;
+      const contextNoteEl = document.getElementById('q-context-note');
+      if (q.historicalContextRequired && q.displayContextNote) {
+        contextNoteEl.textContent = q.displayContextNote;
+        contextNoteEl.classList.remove('hidden');
+      } else {
+        contextNoteEl.textContent = '';
+        contextNoteEl.classList.add('hidden');
+      }
 
       const visualEl = document.getElementById('q-visual');
       if (q.visualHTML) {
@@ -1221,14 +1371,17 @@
             : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'
         }`;
 
-        btn.innerHTML = `
-          <span class="w-8 h-8 rounded-lg flex-shrink-0 flex items-center justify-center font-bold text-sm ${
-            isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'
-          }">
-            ${opt.key}
-          </span>
-          <span class="text-sm sm:text-base text-slate-800 leading-relaxed pt-0.5">${opt.text}</span>
-        `;
+        const keyEl = document.createElement('span');
+        keyEl.className = `w-8 h-8 rounded-lg flex-shrink-0 flex items-center justify-center font-bold text-sm ${
+          isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'
+        }`;
+        keyEl.textContent = opt.key;
+
+        const textEl = document.createElement('span');
+        textEl.className = 'text-sm sm:text-base text-slate-800 leading-relaxed pt-0.5';
+        textEl.textContent = opt.text;
+
+        btn.append(keyEl, textEl);
         optionsContainer.appendChild(btn);
       });
 
@@ -1491,7 +1644,10 @@
             <div class="p-3 rounded-xl border ${style} flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
               <div class="flex items-start gap-2.5 flex-1">
                 <span class="font-bold">${opt.key}.</span>
-                <span>${opt.text}</span>
+                <div class="min-w-0 flex-1 space-y-1">
+                  <span>${escapeHTML(opt.text)}</span>
+                  ${q.subtest === 'TKP' && opt.rationale ? `<p class="text-[11px] font-normal text-slate-500 leading-relaxed">Alasan skor: ${escapeHTML(opt.rationale)}</p>` : ''}
+                </div>
               </div>
               <div class="flex items-center gap-1.5 flex-shrink-0">
                 ${userTag}
@@ -1506,7 +1662,7 @@
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">No. ${idx + 1}</span>
               <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-800 text-xs font-bold">${q.subtest}</span>
-              <span class="text-xs font-medium text-slate-500">${q.topic}</span>
+              <span class="text-xs font-medium text-slate-500">${escapeHTML(q.topic || "Belum diklasifikasikan")}</span>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-bold ${
               isOptimal ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
@@ -1515,14 +1671,16 @@
             </span>
           </div>
 
-          <p class="text-sm text-slate-900 font-medium whitespace-pre-line leading-relaxed">${q.text}</p>
+          <p class="text-sm text-slate-900 font-medium whitespace-pre-line leading-relaxed">${escapeHTML(q.text)}</p>
+          ${q.historicalContextRequired && q.displayContextNote ? `<div class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-950 leading-relaxed"><strong>Catatan konteks:</strong> ${escapeHTML(q.displayContextNote)}</div>` : ''}
+          ${q.sourceMeta ? `<p class="text-[11px] text-slate-500">Sumber: ${escapeHTML(q.sourceMeta.sourceFile || 'Tidak dicantumkan')} · halaman PDF ${escapeHTML(q.sourceMeta.sourcePage ?? '-')} · nomor sumber ${escapeHTML(q.sourceMeta.printedQuestionNumber ?? '-')}</p>` : ''}
           ${q.visualHTML ? `<div>${q.visualHTML}</div>` : ''}
 
           <div class="space-y-2">${optionsHTML}</div>
 
           <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-blue-950 space-y-1">
             <p class="font-bold text-blue-900">Pembahasan Modul:</p>
-            <p class="leading-relaxed whitespace-pre-line">${q.explanation}</p>
+            <p class="leading-relaxed whitespace-pre-line">${escapeHTML(q.explanation)}</p>
           </div>
 
           <!-- PANEL AI TUTOR INTERAKTIF (/api/explain) -->
@@ -1534,7 +1692,7 @@
                 </span>
                 <div>
                   <h4 class="font-bold text-xs sm:text-sm text-indigo-950">AI Tutor SKD (Bedah Konsep & Trik Cepat)</h4>
-                  <p class="text-[11px] text-indigo-700">Penjelasan mendalam berbasis kisi-kisi Kepmenpan-RB No. 321/2024</p>
+                  <p class="text-[11px] text-indigo-700">Penjelasan mendalam berbasis kisi-kisi KepmenPANRB Nomor 674 Tahun 2026</p>
                 </div>
               </div>
               <button type="button" id="ai-btn-${q.id}" onclick="askAiTutor('${q.id}')"
@@ -1610,6 +1768,20 @@
       document.getElementById('modal-confirm').classList.remove('hidden');
     }
 
+    // Navigasi melalui logo/header
+    function handleBrandHome() {
+      const examView = document.getElementById('view-exam');
+
+      // Saat ujian berlangsung, wajib meminta konfirmasi.
+      if (examView && !examView.classList.contains('hidden')) {
+        confirmReturnHome();
+        return;
+      }
+
+      // Halaman hasil atau beranda: kembali ke beranda.
+      returnToHome();
+    }
+
     function closeConfirmModal() {
       document.getElementById('modal-confirm').classList.add('hidden');
     }
@@ -1620,16 +1792,120 @@
     }
 
     function formatAiMarkdown(rawText) {
-      let safe = rawText
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-      safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-950 font-bold">$1</strong>');
-      safe = safe.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-800 font-mono text-xs">$1</code>');
-      safe = safe.replace(/^[\*\-]\s+(.+)$/gm, '<div class="flex items-start gap-2 my-1"><span class="text-indigo-600 font-bold">•</span><span>$1</span></div>');
-      safe = safe.replace(/^(\d+\.)\s+(.+)$/gm, '<div class="flex items-start gap-2 my-1"><span class="text-indigo-700 font-bold">$1</span><span>$2</span></div>');
-      safe = safe.replace(/\n{2,}/g, '<div class="h-2.5"></div>').replace(/\n/g, '<br>');
-      return safe;
+      const lines = String(rawText ?? '')
+        .replace(/\r\n?/g, '\n')
+        .split('\n');
+
+      const inline = (value) => escapeHTML(value)
+        .replace(/`([^`\n]+)`/g,
+          '<code class="px-1.5 py-0.5 rounded bg-slate-100 text-indigo-800 font-mono text-xs">$1</code>')
+        .replace(/\*\*([^*\n]+)\*\*/g,
+          '<strong class="font-bold text-slate-950">$1</strong>')
+        .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g,
+          '$1<em class="italic">$2</em>')
+        .replace(/~~([^~\n]+)~~/g,
+          '<del>$1</del>');
+
+      const output = [];
+      let paragraph = [];
+      let listType = null;
+
+      const closeList = () => {
+        if (listType) {
+          output.push(`</${listType}>`);
+          listType = null;
+        }
+      };
+
+      const flushParagraph = () => {
+        if (!paragraph.length) return;
+
+        output.push(
+          `<p class="my-2 leading-7">${inline(paragraph.join(' '))}</p>`
+        );
+        paragraph = [];
+      };
+
+      const openList = (type) => {
+        if (listType === type) return;
+        closeList();
+        listType = type;
+
+        output.push(
+          type === 'ul'
+            ? '<ul class="list-disc pl-5 my-3 space-y-2">'
+            : '<ol class="list-decimal pl-5 my-3 space-y-2">'
+        );
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+
+        if (!line) {
+          flushParagraph();
+          closeList();
+          continue;
+        }
+
+        let match;
+
+        if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(line)) {
+          flushParagraph();
+          closeList();
+          output.push('<hr class="my-4 border-slate-200">');
+          continue;
+        }
+
+        match = line.match(/^(#{1,4})\s+(.+)$/);
+        if (match) {
+          flushParagraph();
+          closeList();
+
+          const level = match[1].length;
+          const tag = level <= 2 ? 'h3' : 'h4';
+          const size = level <= 2 ? 'text-base' : 'text-sm';
+
+          output.push(
+            `<${tag} class="${size} font-bold text-indigo-950 mt-4 mb-2">${inline(match[2])}</${tag}>`
+          );
+          continue;
+        }
+
+        match = line.match(/^>\s?(.*)$/);
+        if (match) {
+          flushParagraph();
+          closeList();
+
+          output.push(
+            `<blockquote class="my-3 border-l-4 border-indigo-300 pl-3 text-slate-600 italic">${inline(match[1])}</blockquote>`
+          );
+          continue;
+        }
+
+        match = line.match(/^[-*+]\s+(.+)$/);
+        if (match) {
+          flushParagraph();
+          openList('ul');
+          output.push(`<li class="pl-1">${inline(match[1])}</li>`);
+          continue;
+        }
+
+        match = line.match(/^\d+[.)]\s+(.+)$/);
+        if (match) {
+          flushParagraph();
+          openList('ol');
+          output.push(`<li class="pl-1">${inline(match[1])}</li>`);
+          continue;
+        }
+
+        closeList();
+        paragraph.push(line);
+      }
+
+      flushParagraph();
+      closeList();
+
+      return `<div class="space-y-1">${output.join('')}</div>`;
     }
 
     async function askAiTutor(questionId, isFollowUp = false) {
@@ -1651,7 +1927,7 @@
         ? q.options.find(o => o.score === 5)
         : q.options.find(o => o.key === q.correct);
       const correctAnsLabel = q.subtest === 'TKP'
-        ? `${correctOpt.key} (Skor 5: ${correctOpt.text})`
+        ? (correctOpt ? `${correctOpt.key} (Skor 5: ${correctOpt.text})` : 'Kunci TKP tidak tersedia')
         : `${q.correct} (${correctOpt ? correctOpt.text : ''})`;
 
       outputEl.classList.remove('hidden');
@@ -1661,7 +1937,7 @@
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
           </svg>
-          <span>AI Tutor sedang membedah soal ${q.subtest} (${q.topic})...</span>
+          <span>AI Tutor sedang membedah soal ${escapeHTML(q.subtest)} (${escapeHTML(q.topic || "Belum diklasifikasikan")})...</span>
         </div>
       `;
       btnEl.disabled = true;
@@ -1678,6 +1954,7 @@
             correctAnswer: correctAnsLabel,
             category: q.subtest,
             topic: q.topic,
+            visualDescription: q.visualDescription || '',
             followUp: followUpText
           })
         });
@@ -1689,9 +1966,9 @@
           <div class="space-y-2">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">
-                ${followUpText ? `Jawaban Pertanyaan: "${followUpText}"` : 'Analisis Lengkap AI Tutor'}
+                ${followUpText ? `Jawaban Pertanyaan: "${escapeHTML(followUpText)}"` : 'Analisis Lengkap AI Tutor'}
               </span>
-              <span class="text-[11px] text-slate-400">Gemini 2.5 Flash</span>
+              <span class="text-[11px] text-slate-400">Gemini 3.5 Flash-Lite</span>
             </div>
             <div class="text-slate-800 leading-relaxed">${formatAiMarkdown(data.explanation)}</div>
           </div>
@@ -1699,7 +1976,7 @@
       } catch (err) {
         outputEl.innerHTML = `
           <div class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 text-xs">
-            <strong>Gagal memuat penjelasan AI:</strong> ${err.message}. Pastikan <code>GEMINI_API_KEY</code> sudah diatur di Cloudflare Pages.
+            <strong>Gagal memuat penjelasan AI:</strong> ${escapeHTML(err.message)}. Pastikan Secret <code>GEMINI_API_KEY</code> sudah diatur di Cloudflare Pages.
           </div>
         `;
       } finally {
