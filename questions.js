@@ -5620,8 +5620,8 @@ window.EXTRA_QUESTIONS = [
         "text": "2 buah"
       }
     ],
-    "explanation": "Gunakan sistem persamaan linear tiga variabel dari Teks 1 untuk menghitung jumlah request SMS dan email masing-masing VJ.",
-    "correct": "C"
+    "explanation": "Total request = 7 + 5 + 5 = 17. Misalkan SMS Choy = x dan email May = y. SMS May = x + 2 dan email Choy = 2y. Karena May dan Choy masing-masing membacakan 5 request, diperoleh x = 1 dan y = 2. Total email seluruh VJ = (17 + 1) / 2 = 9. Email Colby = 9 - 2 - 4 = 3 buah. Jawaban D.",
+    "correct": "D"
   },
   {
     "id": "TIU-AUTO-0194",
@@ -5650,7 +5650,7 @@ window.EXTRA_QUESTIONS = [
         "text": "9 buah"
       }
     ],
-    "explanation": "Menghitung total request email dari data VJ Colby, May, dan Choy.",
+    "explanation": "Total request = 7 + 5 + 5 = 17. Jumlah email satu lebih banyak daripada SMS. Misalkan email = E dan SMS = S. E + S = 17 dan E = S + 1. Maka E = 9 buah. Jawaban E.",
     "correct": "E"
   },
   {
@@ -5680,7 +5680,7 @@ window.EXTRA_QUESTIONS = [
         "text": "9 buah"
       }
     ],
-    "explanation": "Menghitung total request SMS dari data VJ Colby, May, dan Choy.",
+    "explanation": "Total request = 17. Jumlah email = 9 buah. Karena total request merupakan gabungan SMS dan email, jumlah SMS = 17 - 9 = 8 buah. Jawaban D.",
     "correct": "D"
   },
   {
@@ -5710,14 +5710,14 @@ window.EXTRA_QUESTIONS = [
         "text": "Jumat"
       }
     ],
-    "explanation": "Analisis percakapan Mona, Nadya, Dessy, dan Ratna serta jadwal buka-tutup warung di pasar.",
-    "correct": "D"
+    "explanation": "Hari Minggu tidak ada warung yang buka. Hari Senin warung daging tutup, sedangkan hari Selasa warung ikan tutup. Warung bumbu hanya buka Senin, Rabu, dan Jumat. Berdasarkan jadwal yang diberikan, Rabu merupakan hari pertama setelah Minggu ketika seluruh jenis warung yang disebutkan dapat tersedia. Jawaban C.",
+    "correct": "C"
   },
   {
     "id": "TIU-AUTO-0197",
     "subtest": "TIU",
     "topic": "Logika Kalender & Pasar",
-    "text": "Jika warung yang mereka tuju berbeda satu sama lain. Maka Madonna berbelanja di warung …. (berdasarkan Teks 2)",
+    "text": "Jika warung yang mereka tuju berbeda satu sama lain. Maka Mona berbelanja di warung …. (berdasarkan Teks 2)",
     "options": [
       {
         "key": "A",
@@ -5740,8 +5740,8 @@ window.EXTRA_QUESTIONS = [
         "text": "buah-buahan"
       }
     ],
-    "explanation": "Menentukan jenis warung tempat belanja berdasarkan hari kunjungan dan ketersediaan warung.",
-    "correct": "A"
+    "explanation": "Jika hari pertemuan adalah Rabu, maka besok Kamis. Warung bumbu hanya buka Senin, Rabu, dan Jumat sehingga tutup pada Kamis. Dengan asumsi nama Madonna pada pertanyaan merupakan salah tulis dari Mona dalam stimulus, Mona berbelanja di warung bumbu. Jawaban D.",
+    "correct": "D"
   },
   {
     "id": "TIU-AUTO-0198",
@@ -5770,8 +5770,8 @@ window.EXTRA_QUESTIONS = [
         "text": "Sinta dan Dadang"
       }
     ],
-    "explanation": "Dari persamaan Teks 3: R > A dan R = 2B; A + B = S; A > D dan A = 1/3 S. Analisis kelipatan bilangan untuk menentukan nilai genap.",
-    "correct": "D"
+    "explanation": "Misalkan nilai Ayu = A. Karena A + Bunga = Sinta dan A = 1/3 Sinta, maka Sinta = 3A dan Bunga = 2A. Nilai Rudy = 2 x Bunga = 4A. Karena semua nilai bilangan bulat, Bunga dan Rudy pasti genap. Jawaban B.",
+    "correct": "B"
   },
   {
     "id": "TIU-AUTO-0199",
@@ -5800,8 +5800,8 @@ window.EXTRA_QUESTIONS = [
         "text": "Bunga, Rudy, Sinta, Ayu, Dadang"
       }
     ],
-    "explanation": "Menyusun peringkat nilai siswa dari yang terbesar ke terkecil berdasarkan kondisi Teks 3.",
-    "correct": "C"
+    "explanation": "Dari hubungan nilai diperoleh Rudy = 4A, Sinta = 3A, Bunga = 2A, dan Ayu = A. Dadang memiliki nilai lebih rendah daripada Ayu. Urutan tertinggi ke terendah adalah Rudy, Sinta, Bunga, Ayu, Dadang. Jawaban A.",
+    "correct": "A"
   },
   {
     "id": "TIU-AUTO-0200",
@@ -5830,7 +5830,7 @@ window.EXTRA_QUESTIONS = [
         "text": "nilai Dadang lebih rendah daripada nilai Ayu, sedangkan nilai Ayu lebih rendah daripada nilai Rudy"
       }
     ],
-    "explanation": "Membandingkan nilai Ayu, Rudy, dan Dadang sesuai aturan Teks 3.",
+    "explanation": "Diketahui nilai Ayu lebih tinggi daripada Dadang, sedangkan Rudy lebih tinggi daripada Ayu. Dengan demikian Dadang < Ayu < Rudy. Jawaban E.",
     "correct": "E"
   },
   {

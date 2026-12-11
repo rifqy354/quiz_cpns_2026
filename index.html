@@ -307,6 +307,30 @@
           </div>
 
           <div class="p-6 space-y-5 flex-1">
+            <section id="q-stimulus"
+              class="hidden rounded-xl border border-indigo-200 bg-indigo-50/70 px-4 py-4 space-y-3"
+              role="region"
+              aria-labelledby="q-stimulus-title">
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[10px] font-bold tracking-widest text-indigo-700 uppercase">
+                  Bacaan / Stimulus
+                </span>
+                <span id="q-stimulus-title"
+                  class="text-sm font-bold text-indigo-950"></span>
+              </div>
+
+              <div id="q-stimulus-text"
+                class="text-sm leading-relaxed text-slate-800 whitespace-pre-line"></div>
+
+              <div id="q-stimulus-note"
+                class="hidden rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs leading-relaxed text-amber-950"
+                role="note"></div>
+
+              <div id="q-stimulus-source"
+                class="text-[10px] text-slate-500 border-t border-indigo-100 pt-2"></div>
+            </section>
+
             <div id="q-text" class="text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line font-medium"></div>
             <div id="q-context-note" class="hidden rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-950 leading-relaxed" role="note"></div>
             <div id="q-visual" class="hidden"></div>
@@ -511,6 +535,7 @@
   <script src="tiu_verbal_figural_stage_5_15.js"></script>
   <script src="tkp_stage_5_16.js"></script>
   <script src="tiu_domain_map.js"></script>
+  <script src="tiu_stimuli.js"></script>
 
   <!-- ==================== JAVASCRIPT: ENGINE CAT SKD ==================== -->
   <script>
@@ -1379,13 +1404,48 @@
       document.getElementById('q-scoring-info').textContent =
         q.subtest === 'TKP' ? 'Skala Poin: 1–5 | Kosong: 0' : 'Benar: +5 | Salah: 0';
       document.getElementById('q-text').textContent = q.text;
+
+      // Tampilkan catatan konteks historis jika diperlukan.
+      // Gunakan textContent agar isi catatan tidak dieksekusi sebagai HTML.
       const contextNoteEl = document.getElementById('q-context-note');
-      if (q.historicalContextRequired && q.displayContextNote) {
-        contextNoteEl.textContent = q.displayContextNote;
-        contextNoteEl.classList.remove('hidden');
-      } else {
-        contextNoteEl.textContent = '';
-        contextNoteEl.classList.add('hidden');
+
+      if (contextNoteEl) {
+        const hasHistoricalNote =
+          q.historicalContextRequired === true &&
+          typeof q.displayContextNote === 'string' &&
+          q.displayContextNote.trim().length > 0;
+
+        if (hasHistoricalNote) {
+          contextNoteEl.textContent = q.displayContextNote;
+          contextNoteEl.classList.remove('hidden');
+        } else {
+          contextNoteEl.textContent = '';
+          contextNoteEl.classList.add('hidden');
+        }
+      }
+
+
+      // Stimulus bersama untuk kelompok soal TIU.
+      const stimulus = window.TIU_STIMULI?.[q.id];
+      const stimulusEl = document.getElementById('q-stimulus');
+
+      // Guard agar pengujian DOM shim lama tetap kompatibel.
+      if (stimulusEl) {
+        const titleEl = document.getElementById('q-stimulus-title');
+        const textEl = document.getElementById('q-stimulus-text');
+        const sourceEl = document.getElementById('q-stimulus-source');
+
+        if (stimulus) {
+          titleEl.textContent = stimulus.title;
+          textEl.textContent = stimulus.text;
+          sourceEl.textContent = 'Sumber: ' + stimulus.source;
+          stimulusEl.classList.remove('hidden');
+        } else {
+          titleEl.textContent = '';
+          textEl.textContent = '';
+          sourceEl.textContent = '';
+          stimulusEl.classList.add('hidden');
+        }
       }
 
       const visualEl = document.getElementById('q-visual');
