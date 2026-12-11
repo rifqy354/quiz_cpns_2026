@@ -2377,15 +2377,15 @@ window.EXTRA_QUESTIONS = [
       },
       {
         "key": "C",
-        "text": "7,26"
+        "text": "7,27"
       },
       {
         "key": "D",
         "text": "7,42"
       }
     ],
-    "explanation": "Total rusak = (8% * 25500) + (6% * 14800) = 2048 + 888 = 2936. Total komponen = 25500 + 14800 = 40300. Persentase = (2936 / 40300) * 100% = 7,42%.",
-    "correct": "D"
+    "explanation": "Total komponen rusak = (8% x 25.500) + (6% x 14.800) = 2.040 + 888 = 2.928. Total komponen = 25.500 + 14.800 = 40.300. Persentase kerusakan = (2.928 / 40.300) x 100% = 7,2655...% = 7,27% (dibulatkan dua angka desimal).",
+    "correct": "C"
   },
   {
     "id": "TIU-AUTO-0084",
