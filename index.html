@@ -510,6 +510,7 @@
   <script src="tiu_numerik_stage_5_14.js"></script>
   <script src="tiu_verbal_figural_stage_5_15.js"></script>
   <script src="tkp_stage_5_16.js"></script>
+  <script src="tiu_domain_map.js"></script>
 
   <!-- ==================== JAVASCRIPT: ENGINE CAT SKD ==================== -->
   <script>
@@ -1127,6 +1128,45 @@
       ...PUBLISHED_TKP_5_16
     ];
 
+    // Terapkan klasifikasi domain eksplisit untuk seluruh bank TIU.
+    // Jangan menyimpulkan domain hanya dari awalan nama topic.
+    const TIU_DOMAIN_MAP = window.TIU_DOMAIN_MAP || {};
+    const TIU_DOMAIN_AUDIT = (() => {
+      const tiuItems = ALL_QUESTIONS.filter(q => q.subtest === 'TIU');
+      const allowedDomains = new Set(['verbal', 'numeric', 'figural']);
+      const missing = [];
+      const invalid = [];
+      const mappedIds = new Set(Object.keys(TIU_DOMAIN_MAP));
+
+      tiuItems.forEach(q => {
+        const meta = TIU_DOMAIN_MAP[q.id];
+        if (!meta) {
+          missing.push(q.id);
+          return;
+        }
+        if (!allowedDomains.has(meta.domain) || !meta.subdomain || !meta.competency) {
+          invalid.push(q.id);
+          return;
+        }
+        q.tiuDomain = meta.domain;
+        q.tiuCompetency = meta.competency;
+        q.tiuSubdomain = meta.subdomain;
+        q.tiuDomainReviewRequired = Boolean(meta.reviewRequired);
+        q.tiuDomainReviewNote = meta.reviewNote || '';
+      });
+
+      const tiuIds = new Set(tiuItems.map(q => q.id));
+      const orphaned = [...mappedIds].filter(id => !tiuIds.has(id));
+      return {
+        total: tiuItems.length,
+        mapped: tiuItems.length - missing.length - invalid.length,
+        missing,
+        invalid,
+        orphaned,
+        reviewRequired: tiuItems.filter(q => q.tiuDomainReviewRequired).map(q => q.id)
+      };
+    })();
+
     // Lengkapi alasan skor untuk sembilan butir TKP inti yang berasal dari bank lama.
     // Butir baru Tahap 5.16 memiliki alasan skor kontekstual pada setiap opsi.
     const tkpDimensionLabels = {
@@ -1167,9 +1207,9 @@
     // bukan kuota per subkategori; distribusi ini hanya untuk pemerataan latihan.
     function selectBalancedTiuQuestions(pool, limit = 35) {
       const shuffled = {
-        verbal: shuffleArray(pool.filter(q => (q.topic || '').startsWith('Verbal:'))),
-        numeric: shuffleArray(pool.filter(q => (q.topic || '').startsWith('Numerik:'))),
-        figural: shuffleArray(pool.filter(q => (q.topic || '').startsWith('Figural:')))
+        verbal: shuffleArray(pool.filter(q => q.tiuDomain === 'verbal')),
+        numeric: shuffleArray(pool.filter(q => q.tiuDomain === 'numeric')),
+        figural: shuffleArray(pool.filter(q => q.tiuDomain === 'figural'))
       };
       if (limit !== 35) return shuffleArray(pool).slice(0, limit);
 

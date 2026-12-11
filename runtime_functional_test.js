@@ -50,6 +50,7 @@ vm.runInContext(fs.readFileSync(path.join(root, "tiu_ratio_stage_5_13.js"), "utf
 vm.runInContext(fs.readFileSync(path.join(root, "tiu_numerik_stage_5_14.js"), "utf8"), sandbox);
 vm.runInContext(fs.readFileSync(path.join(root, "tiu_verbal_figural_stage_5_15.js"), "utf8"), sandbox);
 vm.runInContext(fs.readFileSync(path.join(root, "tkp_stage_5_16.js"), "utf8"), sandbox);
+vm.runInContext(fs.readFileSync(path.join(root, "tiu_domain_map.js"), "utf8"), sandbox);
 const html = fs.readFileSync(productionIndexPath, "utf8");
 const localScriptRefs = [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/gi)]
   .map(match => match[1])
@@ -60,7 +61,8 @@ const requiredProductionScripts = [
   "tiu_ratio_stage_5_13.js",
   "tiu_numerik_stage_5_14.js",
   "tiu_verbal_figural_stage_5_15.js",
-  "tkp_stage_5_16.js"
+  "tkp_stage_5_16.js",
+  "tiu_domain_map.js"
 ];
 const missingProductionScripts = requiredProductionScripts.filter(src => !localScriptRefs.includes(src));
 if (missingProductionScripts.length) {
@@ -155,10 +157,22 @@ const stage514Count = vm.runInContext("PUBLISHED_TIU_5_14.length", sandbox);
 const stage515Count = vm.runInContext("PUBLISHED_TIU_5_15.length", sandbox);
 if (stage514Count !== 9) throw new Error(`Expected 9 Stage 5.14 TIU items, got ${stage514Count}`);
 if (stage515Count !== 15) throw new Error(`Expected 15 Stage 5.15 TIU items, got ${stage515Count}`);
-const domainCounts = vm.runInContext(`({verbal: ALL_QUESTIONS.filter(q=>q.subtest==="TIU" && (q.topic||"").startsWith("Verbal:")).length, numeric: ALL_QUESTIONS.filter(q=>q.subtest==="TIU" && (q.topic||"").startsWith("Numerik:")).length, figural: ALL_QUESTIONS.filter(q=>q.subtest==="TIU" && (q.topic||"").startsWith("Figural:")).length})`, sandbox);
+const domainAudit = vm.runInContext("TIU_DOMAIN_AUDIT", sandbox);
+const domainCounts = vm.runInContext(`({
+  verbal: ALL_QUESTIONS.filter(q=>q.subtest==="TIU" && q.tiuDomain==="verbal").length,
+  numeric: ALL_QUESTIONS.filter(q=>q.subtest==="TIU" && q.tiuDomain==="numeric").length,
+  figural: ALL_QUESTIONS.filter(q=>q.subtest==="TIU" && q.tiuDomain==="figural").length
+})`, sandbox);
 const unclassifiedTiu = allTiuCount - domainCounts.verbal - domainCounts.numeric - domainCounts.figural;
-if (domainCounts.verbal !== 31 || domainCounts.numeric !== 110 || domainCounts.figural !== 10 || unclassifiedTiu !== 114) {
-  throw new Error(`Unexpected production TIU distribution ${JSON.stringify({...domainCounts, unclassified: unclassifiedTiu})}`);
+if (domainAudit.total !== 265 || domainAudit.mapped !== 265 ||
+    domainAudit.missing.length || domainAudit.invalid.length || domainAudit.orphaned.length) {
+  throw new Error(`TIU domain-map coverage failed: ${JSON.stringify(domainAudit)}`);
+}
+if (domainCounts.verbal !== 98 || domainCounts.numeric !== 157 || domainCounts.figural !== 10 || unclassifiedTiu !== 0) {
+  throw new Error(`Unexpected mapped TIU distribution ${JSON.stringify({...domainCounts, unclassified: unclassifiedTiu})}`);
+}
+if (domainAudit.reviewRequired.length !== 20) {
+  throw new Error(`Expected 20 TIU classifications flagged for editorial review, got ${domainAudit.reviewRequired.length}`);
 }
 
 vm.runInContext("startExam('TIU')", sandbox, { timeout: 5000 });
@@ -190,9 +204,9 @@ document.getElementById("drill-size-select").value = "35";
 vm.runInContext("startExam('TIU')", sandbox, { timeout: 5000 });
 const balancedCount = vm.runInContext("examState.questions.length", sandbox);
 const balancedDomains = vm.runInContext(`({
- verbal: examState.questions.filter(q=>(q.topic||"").startsWith("Verbal:")).length,
- numeric: examState.questions.filter(q=>(q.topic||"").startsWith("Numerik:")).length,
- figural: examState.questions.filter(q=>(q.topic||"").startsWith("Figural:")).length
+ verbal: examState.questions.filter(q=>q.tiuDomain==="verbal").length,
+ numeric: examState.questions.filter(q=>q.tiuDomain==="numeric").length,
+ figural: examState.questions.filter(q=>q.tiuDomain==="figural").length
 })`, sandbox);
 if (balancedCount !== 35 || balancedDomains.verbal !== 10 || balancedDomains.numeric !== 15 || balancedDomains.figural !== 10) {
   throw new Error(`Balanced TIU selection failed: ${JSON.stringify({balancedCount, balancedDomains})}`);
@@ -206,9 +220,9 @@ if (!document.getElementById("q-visual").innerHTML.includes("<svg")) throw new E
 vm.runInContext("startExam('ALL')", sandbox, { timeout: 5000 });
 const fullTiu = vm.runInContext('examState.questions.filter(q=>q.subtest==="TIU")', sandbox);
 const fullTiuDomains = {
-  verbal: fullTiu.filter(q=>(q.topic||"").startsWith("Verbal:")).length,
-  numeric: fullTiu.filter(q=>(q.topic||"").startsWith("Numerik:")).length,
-  figural: fullTiu.filter(q=>(q.topic||"").startsWith("Figural:")).length
+  verbal: fullTiu.filter(q=>q.tiuDomain==="verbal").length,
+  numeric: fullTiu.filter(q=>q.tiuDomain==="numeric").length,
+  figural: fullTiu.filter(q=>q.tiuDomain==="figural").length
 };
 if (fullTiu.length !== 35 || fullTiuDomains.verbal !== 10 || fullTiuDomains.numeric !== 15 || fullTiuDomains.figural !== 10) {
   throw new Error(`Full CAT TIU balance failed: ${JSON.stringify(fullTiuDomains)}`);
@@ -268,6 +282,7 @@ console.log(JSON.stringify({
   published_tiu_stage_5_14_items: stage514Count,
   published_tiu_stage_5_15_items: stage515Count,
   tiu_domain_counts: domainCounts,
+  tiu_domain_map_audit: domainAudit,
   balanced_cat_tiu_count: balancedCount,
   balanced_cat_tiu_distribution: balancedDomains,
   full_cat_mode_tiu_balance: fullTiuDomains,
